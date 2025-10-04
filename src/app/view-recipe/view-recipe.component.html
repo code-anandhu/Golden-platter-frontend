@@ -1,0 +1,88 @@
+<app-header></app-header>
+
+<div class="max-w-6xl mx-auto p-6">
+  <!-- Back Button -->
+  <a routerLink="/All-Recipes" class="inline-flex items-center text-green-700 hover:text-green-900 font-medium mb-6">
+    <i class="fa-solid fa-backward-step"></i>Back to Recipe List
+  </a>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <!-- Recipe Image -->
+    <div>
+      <img [src]="recipe.image" alt="Recipe Image" class="rounded-lg shadow-md w-full object-cover">
+    </div>
+
+    <!-- Recipe Details -->
+    <div>
+      <h1 class="text-3xl font-bold text-gray-900 mb-2">{{recipe.name}}</h1>
+      <div class="flex flex-wrap text-sm text-gray-600 mb-4 space-x-6">
+        <span><strong>Cuisine:</strong>{{recipe.cuisine}}</span>
+        <span><strong>Servings:</strong>{{recipe.servings}}</span>
+        <span><strong>Mode:</strong>{{recipe.difficulty}}</span>
+      </div>
+
+
+      <div class="grid grid-cols-3 gap-4 mb-6">
+        <div class="text-center">
+          <p class="font-semibold text-gray-800">Prep Time</p>
+          <p class="text-green-600 font-bold">15 mins</p>
+        </div>
+        <div class="text-center">
+          <p class="font-semibold text-gray-800">Cooking Time</p>
+          <p class="text-red-600 font-bold">20 mins</p>
+        </div>
+        <div class="text-center">
+          <p class="font-semibold text-gray-800">Calories</p>
+          <p class="text-green-700 font-bold">250 kcal</p>
+        </div>
+      </div>
+
+      <!-- Ingredients -->
+      <h2 class="text-xl font-semibold text-gray-900 mb-2">Ingredients Needed</h2>
+      <ul class="list-disc list-inside space-y-1 text-gray-700 mb-6">
+        <li>{{recipe.ingredients
+          }}</li>
+
+      </ul>
+
+      <!-- Instructions -->
+      <h2 class="text-xl font-semibold text-gray-900 mb-2">Cooking Instructions</h2>
+      <ol class="list-decimal list-inside space-y-2 text-gray-700">
+        <li>{{recipe.
+          instructions
+          }}</li>
+
+      </ol>
+
+      <!-- Buttons -->
+      <div class="flex space-x-4 mt-6">
+        <button (click)="downloadRecipe()" class="bg-yellow-400 text-gray px-4 py-2 rounded-lg hover:bg-red-500">
+          Download Recipe
+        </button>
+        <button (click)="addSavedRecipe()" class="bg-green-600 text-gray px-4 py-2 rounded-lg hover:bg-red-500">
+          Save Recipe
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Related Recipes -->
+  <div class="mt-12">
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">Related Recipes</h2>
+
+    <!-- Grid container one -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-4">
+      @for (item of relatedRecipe; track $index) {
+      <div class="rounded-lg shadow-md overflow-hidden">
+        <img [src]="item.image" class="w-full h-50 object-cover" />
+        <div class="p-3">
+          <h3 class="text-lg font-semibold text-gray-800">
+            {{ item.name }}
+          </h3>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+
+</div>

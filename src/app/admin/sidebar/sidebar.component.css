@@ -1,0 +1,25 @@
+ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+}
+
+ul li {
+    margin: 18px 0;      /* Adds space between items */
+}
+
+ul li a {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    background: rgba(255,255,255,0.15);
+    border-radius: 6px;
+    padding: 8px 0;
+    font-size: 1.1em;
+    transition: background 0.2s;
+}
+
+ul li a:hover {
+    background: rgba(255,255,255,0.3);
+}

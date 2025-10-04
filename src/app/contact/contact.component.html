@@ -1,0 +1,130 @@
+<app-header></app-header>
+
+<section class="bg-yellow-400 text-white py-12 px-6">
+  <div class="max-w-4xl mx-auto text-center">
+    <h2 class="text-3xl font-bold mb-4 text-red-600">𝓒𝓸𝓷𝓽𝓪𝓬𝓽 𝓤𝓼</h2>
+    <p class="text-sm md:text-base text-gray-800">
+      “At Golden Platter, we believe great dining starts with great connections. Whether you’d like to reserve a table,
+      share your feedback, or ask about our catering services, we’d love to hear from you.”
+    </p>
+  </div>
+</section>
+
+<section class="py-12 px-6 bg-red-600">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 ">
+    <!-- Left side - Contact Info -->
+    <div>
+      <h3 class="text-3x1 font-bold mb-4">𝗚𝗲𝘁 𝗶𝗻 𝗧𝗼𝘂𝗰𝗵</h3>
+      <p class="mb-6 text-white">
+        “At Golden Platter, we’re more than just a restaurant — we’re a place where flavors, people, and memories come
+        together.
+        Whether you want to book a table, plan a celebration, or simply say hello, our team is always here for you.
+
+        Reach out to us anytime and let us make your dining experience truly unforgettable.”
+      </p>
+
+      <div class="flex items-center mb-4">
+        <span class="text-white mr-3 text-xl"><i class="fa-solid fa-location-dot"></i></span>
+        <p class="text-yellow-300">Near Civil Station , Kakkanad</p>
+      </div>
+
+      <div class="flex items-center mb-4">
+        <span class="text-white mr-3 text-xl"><i class="fa-solid fa-phone"></i></span>
+        <p class="text-yellow-300">9645060816</p>
+      </div>
+
+      <div class="flex items-center mb-4">
+        <span class="text-white mr-3 text-xl"><i class="fa-solid fa-envelope"></i></span>
+        <p class="text-yellow-300">anandhurcb&#64;gmail.com</p>
+      </div>
+
+      <!-- Social Icons -->
+      <div class="flex space-x-4 mt-6">
+        <a href="#" class="text-yellow-400 hover:text-white text-2xl"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="#" class="text-yellow-400  hover:text-white text-2xl"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="text-yellow-400  hover:text-white text-2xl"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#" class="text-yellow-400  hover:text-white text-2xl"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" class="text-yellow-400  hover:text-white text-2xl"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <!-- Right side - Form -->
+    <div>
+      <div class="bg-white p-6 rounded-xl shadow-lg">
+        <h3 class="text-xl font-bold mb-4">Client Testimony</h3>
+        <form [formGroup]="testimonyForm" (ngSubmit)="addReviews()">
+          <input formControlName="name" name="name" type="text" placeholder="Name" class="w-full mb-3 p-2 border rounded" />
+          <input formControlName="email" name="email" type="email" placeholder="E Mail" class="w-full mb-3 p-2 border rounded" />
+          <textarea formControlName="message" name="message" placeholder="Message" rows="4" class="w-full mb-3 p-2 border rounded"></textarea>
+
+        
+
+          <button type="submit" class="bg-green-700 text-white px-4 py-2 rounded hover:bg-green-800">
+            Submit
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="w-full h-[400px] mt-8">
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62865.55832720463!2d76.30948095113635!3d10.008813464705796!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b080c8e94a07a07%3A0x49921cdfae82660!2sKakkanad%2C%20Kerala!5e0!3m2!1sen!2sin!4v1757528886165!5m2!1sen!2sin" width="800" height="600" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+    width="100%"
+    height="100%"
+    style="border: 0"
+    allowfullscreen=""
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+  ></iframe>
+</section>
+
+
+<footer class="bg-yellow-400 text-white py-12 px-6 mt-10">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+    <!--  About -->
+    <div>
+      <h3 class="text-xl font-bold mb-3 text-red-700"><i class="fa-solid fa-utensils"></i>𝓖𝓸𝓵𝓭𝓮𝓷 𝓟𝓵𝓪𝓽𝓽𝓮𝓻</h3>
+      <p class="text-sm text-gray-800">
+         Discover salads, bowls, and plates made from garden-fresh produce and chef’s secret recipes.
+      </p>
+    </div>
+
+    <!-- Newsletter -->
+    <div>
+      <h3 class="text-lg font-semibold mb-3 text-gray-800">Sign up for our news letter</h3>
+      <div class="flex">
+        <input
+          type="email"
+          placeholder="Enter your Mail Id"
+          class="p-2 rounded-l w-full text-black"
+        />
+        <button class="bg-white text-green-700 px-4 rounded-r">
+          →
+        </button>
+      </div>
+    </div>
+
+<div>
+      <h3 class="text-lg font-semibold mb-3 text-gray-800">Menu</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a routerLink="/home" class="hover:underline text-red-700 font-bold">Home</a></li>
+        <li><a routerLink="/All-Recipes" class="hover:underline text-red-700 font-bold">Recipes</a></li>
+        <li><a routerLink="/about" class="hover:underline text-red-700 font-bold">About</a></li>
+        <li><a routerLink="/contact" class="hover:underline text-red-700 font-bold">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Help & Social -->
+    <div>
+      <h3 class="text-lg font-semibold mb-3 text-gray-800">Social Media</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:underline text-red-700 font-bold"><i class="fa-brands fa-facebook"></i>Facebook</a></li>
+        <li><a href="#" class="hover:underline text-red-700 font-bold"><i class="fa-brands fa-instagram"></i>Instagram</a></li>
+        <li><a href="#" class="hover:underline text-red-700 font-bold"><i class="fa-brands fa-x-twitter"></i>Twitter</a></li>
+        <li><a href="#" class="hover:underline text-red-700 font-bold"><i class="fa-brands fa-youtube"></i>YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

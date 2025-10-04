@@ -1,0 +1,28 @@
+<app-header></app-header>
+
+<div class="container p-3">
+    <h5 class="text-center my-5">👩‍🍳 Your Recipe Collection!!</h5>
+     @if(savedRecipes.length>0){
+              <div class="row">
+       
+           @for(item of savedRecipes; track $index){
+             <div class="col-3">
+                <div class="card shadow p-3 mb-2 mt-2">
+                    <img [src]="item.image" width="100%" alt="">
+
+                   <div class="d-flex justify-content-between">
+                     <h6 class="text-center mt-1">{{item.name}}</h6>
+                     <i (click)="deleteRecipe(item._id)" class="fa-solid fa-trash text-danger mt-2"></i>
+                   </div>
+                </div>
+            </div>
+           }
+           
+        </div>
+     }
+     @else {
+<h3 class="text-center">Your collection was Empty</h3>
+     }
+
+    </div>
+<app-footer></app-footer>

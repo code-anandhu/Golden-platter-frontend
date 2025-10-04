@@ -1,0 +1,40 @@
+<app-header></app-header>
+<div class="container mx-auto px-4 py-10">
+  <!-- Profile Section -->
+  <div class="max-w-3xl mx-auto bg-white shadow-md rounded-lg p-6 text-center">
+    <h1 class="text-3xl font-bold mb-6">My Profile</h1>
+
+    <!-- Profile Image Upload --> 
+  <label for="img">
+ <img [src]="imageUrl" alt="" width="200px" >
+ <input (change)="getFileName($event)" type="file" name="img" id="img" hidden>
+  </label>
+
+    <!-- Update Button -->
+ <div class="">
+  @if (imageUrl) {
+    <button (click)="userProfileUpdate()" class="btn btn-success mt-3" disabled>Update profile </button>
+  }@else {
+    <button (click)="userProfileUpdate()" class="btn btn-success mt-3">Update profile </button>
+  }
+ </div>
+
+    <!-- Recipe List -->
+    <div class="mt-10 text-left">
+      <h2 class="text-xl font-semibold mb-2">Download Recipe List</h2>
+      <div class="row">
+        @for (item of downloadedList; track $index) {
+        <div class="card col" style="width: 200px; height: 300px;">
+          <img [src]="item.image" alt="">
+          <h5>{{item.name}}</h5>
+
+        </div>
+        }
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>
